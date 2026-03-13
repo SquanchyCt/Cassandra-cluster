@@ -1,0 +1,63 @@
+services:
+
+  cassandra1:
+    image: cassandra:5.0
+    dns:
+      - 8.8.8.8
+      - 1.1.1.1
+    build:
+      context: .
+      dockerfile: Dockerfile.cassandra
+    container_name: cassandra1
+    environment:
+      CASSANDRA_CLUSTER_NAME: cassandra-cluster
+      CASSANDRA_SEEDS: 192.168.1.200
+      MAX_HEAP_SIZE: 512M
+      HEAP_NEWSIZE: 128M
+    networks:
+      cassandra_net:
+        ipv4_address: 192.168.1.200
+  cassandra2:
+    image: cassandra:5.0
+    dns:
+      - 8.8.8.8
+      - 1.1.1.1
+    build:
+      context: .
+      dockerfile: Dockerfile.cassandra
+    container_name: cassandra2
+    environment:
+      CASSANDRA_CLUSTER_NAME: cassandra-cluster
+      CASSANDRA_SEEDS: 192.168.1.200
+      MAX_HEAP_SIZE: 512M
+      HEAP_NEWSIZE: 128M
+    networks:
+      cassandra_net:
+        ipv4_address: 192.168.1.201
+    depends_on:
+      - cassandra1
+
+  cassandra3:
+    image: cassandra:5.0
+    dns:
+      - 8.8.8.8
+      - 1.1.1.1
+    build:
+      context: .
+      dockerfile: Dockerfile.cassandra
+    container_name: cassandra3
+    environment:
+      CASSANDRA_CLUSTER_NAME: cassandra-cluster
+      CASSANDRA_SEEDS: 192.168.1.200
+      MAX_HEAP_SIZE: 512M
+      HEAP_NEWSIZE: 128M
+    networks:
+      cassandra_net:
+        ipv4_address: 192.168.1.202
+    depends_on:
+      - cassandra1
+
+networks:
+  cassandra_net:
+    external: true
+    
